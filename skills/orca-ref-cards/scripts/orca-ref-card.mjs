@@ -3,9 +3,9 @@
 // Prints the ::orca-visual line to paste into the reply. See ../SKILL.md.
 
 import { randomBytes } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { defaultRun, fetchCard } from './lib/fetch.mjs';
 import { RefError, parseRef } from './lib/parse.mjs';
 import { renderPage } from './lib/render.mjs';
@@ -135,6 +135,16 @@ export function main(argv, { env = process.env, run = defaultRun, cwd = process.
   return 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+/** Compare real paths: the skill is usually run through a symlinked folder, and argv[1] keeps the symlink. */
+function isMain() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false; // argv[1] is not a file, e.g. `node -e '...' arg`
+  }
+}
+
+if (isMain()) {
   process.exitCode = main(process.argv.slice(2));
 }
