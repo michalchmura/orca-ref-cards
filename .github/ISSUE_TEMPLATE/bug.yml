@@ -1,0 +1,26 @@
+name: Bug
+description: A card is wrong, missing data, or the script fails.
+labels: [bug]
+body:
+  - type: input
+    id: ref
+    attributes:
+      label: Ref
+      description: The URL or ref you passed. Use a public one if you can, or say what kind it is (private GitHub PR, self-hosted GitLab MR, Orca agent).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The script's stderr and exit code, or what the card showed and what it should have shown. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `node --version`, `orca --version`, and `gh --version` or `glab --version`.
+      render: text
+    validations:
+      required: true

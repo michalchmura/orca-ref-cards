@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/michalchmura/orca-ref-cards/security/advisories/new
+    about: Only the maintainer can see it.
+  - name: Problems with Orca itself
+    url: https://github.com/stablyai/orca/issues/new/choose
+    about: Chat visuals not showing at all, the app, the CLI.
