@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { directive, main, slug } from '../skills/orca-ref-cards/scripts/orca-ref-card.mjs';
 import { fakeRun, fixture } from './helpers.mjs';
 
@@ -63,4 +65,12 @@ test('--name and --title; directive is safe for quotes', () => {
   assert.deepEqual(readdirSync(dir), ['my-card.html']);
   assert.equal(directive('a.html', 'x\ny'), '::orca-visual{file="a.html" title="x y"}');
   assert.match(slug('https://GitHub.com/A/B/pull/1'), /^[a-z0-9-]+$/);
+});
+
+test('the CLI runs through a symlinked skill folder', () => {
+  const link = join(mkdtempSync(join(tmpdir(), 'orc-')), 'orca-ref-cards');
+  symlinkSync(fileURLToPath(new URL('../skills/orca-ref-cards', import.meta.url)), link, 'dir');
+  const result = spawnSync(process.execPath, [join(link, 'scripts/orca-ref-card.mjs'), '--help'], { encoding: 'utf8' });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /^Usage: orca-ref-card/);
 });
