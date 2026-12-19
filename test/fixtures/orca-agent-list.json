@@ -1,0 +1,33 @@
+{
+  "id": "00000000-0000-4000-8000-000000000000",
+  "ok": true,
+  "result": {
+    "agents": [
+      {
+        "orcaSessionId": "188b6b69-2534-4424-b192-810d61c18c0d",
+        "kind": "chat",
+        "agent": "claude",
+        "state": "done",
+        "worktreeId": "1e332731-7c87-4ba4-b9d5-5fcff57bc5fa::/home/dev/demo-app",
+        "workspace": "main",
+        "repo": "demo-app",
+        "hostId": "local",
+        "title": "Deploy the demo app",
+        "lastAssistantMessage": "Both are **pushed**. The `Pulumi*` names stay. See [the README](infra/README.md).",
+        "updatedAt": 1797586652555
+      },
+      {
+        "orcaSessionId": "188b6b69-0000-4000-8000-000000000001",
+        "kind": "terminal",
+        "agent": "codex",
+        "state": "working",
+        "worktreeId": "folder:ca0585cb-41bd-4f31-aabd-5e50957d7f9e",
+        "workspace": "Scratch",
+        "hostId": "local",
+        "title": "<script>alert(1)</script>",
+        "lastAssistantMessage": null,
+        "updatedAt": 1797673965058
+      }
+    ]
+  }
+}

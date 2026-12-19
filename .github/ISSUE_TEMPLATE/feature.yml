@@ -1,0 +1,16 @@
+name: Feature
+description: A new ref type, a field on a card, or a change to how cards look.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you want
+      description: What the card or script should do, and when an agent would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where the data comes from
+      description: Which CLI command or API field has it. Cards can't fetch anything when they are shown, so it must be available when the script runs.
