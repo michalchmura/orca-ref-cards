@@ -1,45 +1,13 @@
 // Renders card data as one self-contained HTML page for Orca's ::orca-visual directive.
 // No scripts, no network: everything the card shows was fetched before this runs.
 
-export function esc(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
+import { CHAT_CSS, renderChatCard } from './cards.mjs';
+import { esc, formatTime, safeUrl } from './html.mjs';
+import { STATE_CSS, refState } from './states.mjs';
 
-/** Only http(s) URLs become links; anything else (javascript:, data:, junk) is dropped. */
-export function safeUrl(url) {
-  try {
-    const parsed = new URL(String(url));
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
-  } catch {
-    return null;
-  }
-}
+export { esc, formatTime, safeUrl };
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/** `18 Dec 2026 18:36 UTC`. Cards are snapshots, so times are absolute, never "3 min ago". */
-export function formatTime(iso) {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  const pad = (n) => String(n).padStart(2, '0');
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
-}
-
-const STATE_LABEL = {
-  open: 'Open',
-  draft: 'Draft',
-  merged: 'Merged',
-  closed: 'Closed',
-  completed: 'Closed',
-  not_planned: 'Not planned',
-  duplicate: 'Duplicate',
-  locked: 'Locked',
-  working: 'Working',
-  blocked: 'Blocked',
-  waiting: 'Waiting',
-  done: 'Done',
-};
+const AGENT_STATE_LABEL = { working: 'Working', blocked: 'Blocked', waiting: 'Waiting', done: 'Done' };
 
 const KIND_LABEL = { pr: 'PR', mr: 'MR', issue: 'Issue', agent: 'agent' };
 const PROVIDER_LABEL = { github: 'GitHub', gitlab: 'GitLab', orca: 'Orca' };
@@ -49,9 +17,13 @@ function refText(card) {
   return `${card.repo}${sep}${card.number}`;
 }
 
-function pill(state) {
-  const key = /^[a-z_]+$/.test(String(state)) ? state : 'unknown';
-  return `<span class="rc-pill rc-s-${key}">${esc(STATE_LABEL[key] ?? state)}</span>`;
+function pill(card) {
+  if (card.kind !== 'agent') {
+    const state = refState(card);
+    return `<span class="rc-pill rc-c-${state.color}">${state.icon}${esc(state.label)}</span>`;
+  }
+  const key = /^[a-z_]+$/.test(String(card.state)) ? card.state : 'unknown';
+  return `<span class="rc-pill rc-s-${key}">${esc(AGENT_STATE_LABEL[key] ?? card.state)}</span>`;
 }
 
 function checksText(checks) {
@@ -142,7 +114,7 @@ export function renderCard(card) {
   const meta = metaItems(card);
   return [
     `<article class="rc-card">`,
-    `<div class="rc-top"><span class="rc-kind">${kind}</span>${pill(card.state)}</div>`,
+    `<div class="rc-top"><span class="rc-kind">${kind}</span>${pill(card)}</div>`,
     `<div class="rc-title">${title}</div>`,
     meta.length ? `<div class="rc-meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>` : '',
     labels(card),
@@ -167,16 +139,17 @@ function renderError(card) {
 // Theme tokens always carry a fallback so the file also reads in a plain browser. State colours are
 // local names on .rc-card (never Orca tokens on :root), with light-dark() where the browser has it.
 export const CSS = `
-body{margin:0;background:transparent;color:var(--foreground,#171717);font-family:var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif);font-size:13px}
 .rc-stack{display:flex;flex-direction:column;gap:10px}
-.rc-card{--rc-green:#1a7f37;--rc-purple:#8250df;--rc-red:#cf222e;--rc-gray:#6e7781;--rc-blue:#0969da;--rc-amber:#9a6700;
+.rc-card{--rc-green:#1a7f37;--rc-red:#d1242f;--rc-gray:#59636e;--rc-blue:#0969da;--rc-amber:#9a6700;
 border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);background:var(--card,#fff);color:var(--card-foreground,#171717);padding:12px 14px;min-width:0}
 .rc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rc-kind{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;color:var(--muted-foreground,#737373);overflow-wrap:anywhere}
 .rc-title{font-weight:600;margin:6px 0 8px;line-height:1.35;overflow-wrap:anywhere}
 .rc-title-link{color:inherit;text-decoration:none}.rc-title-link:hover{text-decoration:underline}
-.rc-pill{font-size:11px;padding:1px 8px;border-radius:999px;font-weight:600;color:var(--rc-c,var(--rc-gray));background:color-mix(in srgb,var(--rc-c,var(--rc-gray)) 14%,transparent)}
-.rc-s-open,.rc-s-done{--rc-c:var(--rc-green)}.rc-s-merged,.rc-s-completed{--rc-c:var(--rc-purple)}.rc-s-closed{--rc-c:var(--rc-red)}
+.rc-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:1px 8px;border-radius:999px;font-weight:600;border:1px solid color-mix(in srgb,currentColor 45%,transparent)}
+.rc-pill .rc-icon{width:12px;height:12px}
+[class*=rc-s-]{color:var(--rc-c,var(--rc-gray))}
+.rc-s-done{--rc-c:var(--rc-green)}
 .rc-s-working{--rc-c:var(--rc-blue)}.rc-s-blocked,.rc-s-waiting{--rc-c:var(--rc-amber)}
 .rc-meta{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--muted-foreground,#737373);font-size:12px}
 .rc-mono{font-family:var(--font-mono,ui-monospace,monospace);font-size:11.5px;overflow-wrap:anywhere}
@@ -191,9 +164,18 @@ border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);backgroun
 .rc-cmd{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;padding:3px 8px;border-radius:6px;border:1px dashed var(--border,#e5e5e5);color:var(--muted-foreground,#737373);user-select:all;overflow-wrap:anywhere}
 .rc-diff{font-size:11.5px}
 .rc-error{border-style:dashed}
-@supports (color:light-dark(#000,#fff)){.rc-card{--rc-green:light-dark(#1a7f37,#3fb950);--rc-purple:light-dark(#8250df,#a371f7);--rc-red:light-dark(#cf222e,#f85149);--rc-gray:light-dark(#6e7781,#8b949e);--rc-blue:light-dark(#0969da,#4493f8);--rc-amber:light-dark(#9a6700,#d29922)}}
+@supports (color:light-dark(#000,#fff)){.rc-card{--rc-green:light-dark(#1a7f37,#3fb950);--rc-red:light-dark(#d1242f,#f85149);--rc-gray:light-dark(#59636e,#9198a1);--rc-blue:light-dark(#0969da,#4493f8);--rc-amber:light-dark(#9a6700,#d29922)}}
 `;
 
+const BODY_CSS = `body{margin:0;background:transparent;color:var(--foreground,#171717);font-family:var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif);font-size:13px}`;
+
+const page = (body, title, css) =>
+  `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${BODY_CSS}${css}</style></head><body><div class="rc-stack">\n${body}\n</div></body></html>\n`;
+
 export function renderPage(cards, { title = 'References' } = {}) {
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${CSS}</style></head><body><div class="rc-stack">\n${cards.map(renderCard).join('\n')}\n</div></body></html>\n`;
+  return page(cards.map(renderCard).join('\n'), title, CSS + STATE_CSS);
+}
+
+export function renderChatPage(cards, { title }) {
+  return page(cards.map(renderChatCard).join('\n'), title, CHAT_CSS);
 }

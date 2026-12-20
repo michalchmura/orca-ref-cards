@@ -1,0 +1,15 @@
+{
+  "title": "Tests for the checkout change",
+  "status": "failed",
+  "summary": "One test fails: a refund of 0 is accepted.",
+  "checks": {
+    "passed": 212,
+    "failed": 1,
+    "skipped": 3,
+    "items": [
+      { "name": "refund.test.ts: rejects a refund of 0", "status": "failed", "detail": "Expected 400, got 200 (refund.ts:48)" },
+      { "name": "Browser tests on Safari", "status": "running", "url": "https://github.com/example-shop/checkout/actions/runs/1001" },
+      { "name": "Types and lint", "status": "passed" }
+    ]
+  }
+}
