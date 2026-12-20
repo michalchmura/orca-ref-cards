@@ -18,7 +18,7 @@ const pr = {
 test('PR card: escaped title, state pill, Changes quicklink carries the diff, unsafe links dropped', () => {
   const html = renderCard(pr);
   assert.match(html, /Fix &lt;b&gt;it&lt;\/b&gt;/);
-  assert.match(html, /rc-s-merged">Merged</);
+  assert.match(html, /rc-c-gh-done"><svg.*?<\/svg>Merged</);
   assert.match(html, /href="https:\/\/github.com\/o\/r\/pull\/5\/files" target="_blank" rel="noopener noreferrer">Changes <span class="rc-diff"><b class="rc-good">\+130<\/b> <b class="rc-bad">−14<\/b> · 6 files<\/span> ↗<\/a>/);
   // The diff is in the quicklink, so the meta row does not repeat it.
   assert.equal(html.match(/\+130/g).length, 1);

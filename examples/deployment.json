@@ -1,0 +1,24 @@
+{
+  "title": "Sample recipes in previews",
+  "status": "live",
+  "summary": "Every new preview now starts with four sample recipes.",
+  "deployment": {
+    "effect": "Only previews get the sample recipes. Your own recipes are not touched.",
+    "change": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/merge_requests/43", "title": "Seed previews with sample recipes", "state": "merged" },
+    "commit": { "sha": "3f9a1c07", "branch": "main", "url": "https://gitlab.com/example-kitchen/recipe-box/-/commit/3f9a1c07" },
+    "pipeline": {
+      "status": "passed",
+      "name": "#90210",
+      "url": "https://gitlab.com/example-kitchen/recipe-box/-/pipelines/90210",
+      "jobs": [
+        { "name": "test", "status": "passed" },
+        { "name": "build", "status": "passed" },
+        { "name": "deploy-production", "status": "passed" }
+      ]
+    },
+    "environment": "Production",
+    "url": "https://recipes.example.com",
+    "check": { "status": "passed", "text": "Answers with the login page (401), as it should" },
+    "task": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/issues/38", "title": "Sample data in previews", "state": "closed" }
+  }
+}

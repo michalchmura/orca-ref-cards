@@ -1,0 +1,20 @@
+{
+  "title": "States of links",
+  "summary": "The same icons, words and colours as on GitHub and GitLab.",
+  "facts": [
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/pull/61", "title": "Open pull request", "state": "open" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/pull/62", "title": "Draft pull request", "state": "draft" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/pull/63", "title": "Merged pull request", "state": "merged" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/pull/64", "title": "Closed pull request", "state": "closed" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/issues/65", "title": "Open issue", "state": "open" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/issues/66", "title": "Completed issue", "state": "closed" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/issues/67", "title": "Issue not planned", "state": "not_planned" } },
+    { "label": "GitHub", "value": { "ref": "https://github.com/example-inn/booking/pull/68", "title": "State could not be read" } },
+    { "label": "GitLab", "value": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/merge_requests/41", "title": "Open merge request", "state": "open" } },
+    { "label": "GitLab", "value": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/merge_requests/42", "title": "Draft merge request", "state": "draft" } },
+    { "label": "GitLab", "value": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/merge_requests/43", "title": "Merged merge request", "state": "merged" } },
+    { "label": "GitLab", "value": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/merge_requests/44", "title": "Closed merge request", "state": "closed" } },
+    { "label": "GitLab", "value": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/issues/45", "title": "Open issue", "state": "open" } },
+    { "label": "GitLab", "value": { "ref": "https://gitlab.com/example-kitchen/recipe-box/-/issues/46", "title": "Closed issue", "state": "closed" } }
+  ]
+}

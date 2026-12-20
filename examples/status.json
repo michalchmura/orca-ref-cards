@@ -1,0 +1,25 @@
+{
+  "title": "Booking import on staging",
+  "status": "in progress",
+  "summary": "The import works. One fix is waiting for CI before it can go live.",
+  "stats": [
+    { "label": "Full import", "value": "1,500 rows", "note": "0 errors", "status": "ok" },
+    { "label": "Settled", "value": "3 of 4 cases", "status": "ok" },
+    { "label": "Bug found", "value": "Date format", "note": "fix in #61", "status": "warning" }
+  ],
+  "steps": [
+    { "title": "Store the staging keys", "status": "done" },
+    { "title": "Import one hotel", "status": "done", "detail": "Hotel 402, 1,500 rows" },
+    { "title": "Fix the date format", "status": "in progress", "detail": { "ref": "https://github.com/example-inn/booking/pull/61", "title": "Read dates as ISO 8601", "state": "open" } },
+    { "title": "Turn it on for everyone", "status": "waiting", "detail": "Needs your approval" }
+  ],
+  "table": {
+    "columns": ["Sent", "Answer", "What was stored"],
+    "rows": [
+      ["New booking", { "code": "200" }, "One booking"],
+      ["Same booking again", { "code": "200" }, { "text": "Updated, no duplicate", "status": "ok" }],
+      ["Cancel an unknown booking", { "code": "200" }, { "text": "Empty cancelled booking", "status": "warning" }],
+      ["Unknown room", { "code": "422" }, { "text": "Rejected", "status": "failed" }]
+    ]
+  }
+}

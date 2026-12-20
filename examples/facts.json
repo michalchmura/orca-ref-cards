@@ -1,0 +1,11 @@
+{
+  "title": "Who can open the preview",
+  "summary": "Anyone with the link and a team login, until 31 January.",
+  "facts": [
+    { "label": "Address", "value": { "url": "https://preview-61.example.com" } },
+    { "label": "Login", "value": "Team single sign-on" },
+    { "label": "Data", "value": { "text": "Sample data only", "status": "ok" } },
+    { "label": "Version", "value": { "code": "b81d44e2" } },
+    { "label": "Made for", "value": { "ref": "https://github.com/example-inn/booking/issues/58", "title": "Dates are read wrong", "state": "open" } }
+  ]
+}

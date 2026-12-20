@@ -1,12 +1,12 @@
 {
   "name": "orca-ref-cards",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Inline Orca chat cards for GitHub/GitLab issues, PRs/MRs and Orca agents",
+  "description": "Cards for Orca chats: deployments, checks, steps, tables, facts, and GitHub/GitLab/Orca refs",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },
-  "bin": { "orca-ref-card": "skills/orca-ref-cards/scripts/orca-ref-card.mjs" },
+  "bin": { "orca-card": "skills/orca-ref-cards/scripts/orca-card.mjs", "orca-ref-card": "skills/orca-ref-cards/scripts/orca-ref-card.mjs" },
   "scripts": {
     "test": "node --test test/*.test.mjs"
   }
