@@ -71,7 +71,9 @@ only the text. So you may shorten or reword the text, but keep in it:
 
 - the answer;
 - everything that failed, is blocked or is still open, with its error line;
-- the links the user needs, as ordinary links;
+- the links the user needs, as ordinary links. Write a PR or issue as `[#12](<full address>)`,
+  not a bare `#12`: in a chat that runs in a folder, as a bot's does, Orca shows a bare number as
+  plain words, and with the address it shows a pill with the title and state;
 - what you ask the user to decide, and the evidence for it.
 
 Never write "see the card" in place of those, and don't tell the rest of the card again in your own words.
